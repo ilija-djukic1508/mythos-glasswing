@@ -8,7 +8,7 @@ The repository is documentation-only. The lifecycle, roles, registers, and capab
 
 The model is designed to align conceptually with the cross-domain architecture described in [architecture.md](architecture.md) and the project methodology in the [README](../README.md). It can be applied manually with proportionate records; no specific tool or data format is required.
 
-An initial set of reusable control specifications is provided in the [Control Catalogue](../controls/control-catalogue.md). All catalogue entries are proposed and require organisation-specific implementation, evidence, and assessment.
+An initial set of reusable control specifications is provided in the [Control Catalogue](../controls/control-catalogue.md). All control definitions have **Definition status: Proposed** and require organisation-specific implementation, evidence, and assessment.
 
 ## Governance principles
 
@@ -105,7 +105,8 @@ A **control objective** states the result the organisation intends to achieve. A
 
 Each control record should identify:
 
-- control identifier, title, version, and status;
+- control identifier, title, catalogue version, and definition status;
+- organisation-specific implementation status and assessment/test records, kept separate from the catalogue definition;
 - linked requirement identifiers, risks, and objective;
 - control description, scope, and intended outcome;
 - whether the control is preventive, detective, corrective, or supporting (where useful);
@@ -117,7 +118,13 @@ Each control record should identify:
 
 Controls should be specific enough to assess but not tied unnecessarily to a single product or technology. If a control is not applicable, record the rationale and approval rather than omitting it silently.
 
-Suggested control statuses are **proposed**, **planned**, **in operation**, **under assessment**, **effective**, **partially effective**, **ineffective**, **not applicable**, and **retired**. Status definitions should be agreed before use; they do not represent a universal maturity scale.
+Use three separate status concepts:
+
+- **Definition status** belongs to the versioned catalogue definition: **Proposed**, **Approved**, or **Deprecated**.
+- **Implementation status** belongs to the organisation-specific control instance: **Not assessed**, **Not implemented**, **Partially implemented**, or **Implemented**. **Implemented** is not evidence of effectiveness or a passing test.
+- **Test outcome** belongs to an individual test run: **Not tested**, **Pass**, **Fail**, or **Not applicable**. **Pass** means only that the defined test criteria were met for the documented scope and period; it is not proof of regulatory compliance or continuing effectiveness. **Not applicable** requires a documented rationale and review and is not a pass.
+
+Do not infer one concept from another. Preserve prior definition versions, implementation-state changes, and test runs; record a retest as a new test run rather than overwriting history.
 
 ## Control ownership and deadlines
 
@@ -147,9 +154,11 @@ For each evidence item, record as appropriate:
 - limitations, known gaps, reliability concerns, and reviewer;
 - retention or review date and disposal requirements.
 
-Protect evidence according to its sensitivity and applicable retention requirements. Avoid placing secrets, private keys, or unnecessary personal or operational data in general governance records. Where evidence is restricted, retain a controlled reference and document who can validate it.
+For the proposed MVP, use four evidence classes: **Public**, **Internal**, **Confidential-minimized**, and **Prohibited**. Prohibited evidence must never be ingested; this includes secrets, private keys, credentials, authentication tokens, and unnecessary personal data. The evidence owner must inspect and redact material before intake. Classification does not replace legal or privacy review. Record only the minimum metadata needed, use stable actor/owner identifiers, and do not place local file paths, credential-bearing URLs, or evidence contents in general records or logs.
 
-Integrity metadata can help detect later alteration, but does not by itself prove who created evidence, whether the source was trustworthy, or whether the evidence is relevant. Provenance, chain of custody where needed, access controls, and independent corroboration may also be necessary. Specific storage mechanisms and integrity tooling are future design choices; none are implemented by this document.
+Store evidence in owner-restricted locations with permissions appropriate to the classification. Confidential-minimized material requires a documented purpose, retention deadline, authorized owner/reviewer, and host-provided encrypted storage. Define a latest deletion date, record any legal hold, and ensure backup retention does not extend the evidence deadline. The proposed MVP uses explicit retention reports and purge actions rather than automatic deletion; purge removes the evidence file while preserving a minimal disposition record and historical assessment references. Its technical design specifies these proposed handling rules; they are not currently implemented.
+
+Integrity metadata can help detect later alteration, but does not by itself prove who created evidence, whether the source was trustworthy, or whether the evidence is relevant. Provenance, chain of custody where needed, access controls, and independent corroboration may also be necessary. The proposed local storage and integrity-handling design for MVP v0.1 is described in the [technical design](evidence-assurance-engine-mvp-v0.1-design.md); no storage or hashing software is implemented.
 
 ## Testing and assessment results
 
@@ -165,7 +174,7 @@ Assessment criteria should be defined before testing where practical. The record
 
 Results should describe what was tested and what was not. An assessment is time- and scope-bounded; it should not be represented as proof of continuing effectiveness outside its defined scope.
 
-Possible outcomes include **effective for tested scope**, **partially effective**, **ineffective**, **not tested**, and **unable to conclude**. Any rating scale should be defined and used consistently; avoid false precision where evidence is incomplete.
+The test outcome is **Not tested**, **Pass**, **Fail**, or **Not applicable**. A **Pass** applies only to the defined test criteria, evidence, scope, and period; it does not establish general effectiveness or regulatory compliance. **Not applicable** requires an approved applicability rationale and is not treated as a pass. Record confidence, coverage, exceptions, and limitations in the assessment rationale rather than adding unapproved test-outcome values.
 
 ## Findings, remediation, and retesting
 

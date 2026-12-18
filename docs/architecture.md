@@ -89,6 +89,7 @@ The module should support consistent reasoning without reducing materially diffe
 The proposed Evidence & Assurance Engine is a cross-cutting set of practices for connecting requirements and decision criteria to evidence, actions, and review outcomes. It is not currently a software engine or automated evaluator.
 
 The proposed operational lifecycle and record expectations are described in the [Governance & Control Model](governance-control-model.md).
+The proposed local CLI and data-handling design for the first implementation milestone is described in the [Evidence & Assurance Engine MVP v0.1 Technical Design](evidence-assurance-engine-mvp-v0.1-design.md). It is a design document; no engine functionality is currently implemented.
 
 Its intended responsibilities are to:
 

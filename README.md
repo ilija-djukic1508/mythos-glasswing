@@ -123,10 +123,11 @@ Supporting artefacts may include:
 - review schedules and traceability records;
 - domain-specific guidance and templates.
 
-The exact data models and formats will be selected and documented as the project develops.
+The proposed initial data models and formats are described in the linked MVP technical design; no runtime implementation or structured catalogue file exists yet.
 See [the architecture document](docs/architecture.md) for the proposed modules, evidence model, traceability, and implementation roadmap.
 See the proposed [Governance & Control Model](docs/governance-control-model.md) for the operational lifecycle connecting requirements, controls, evidence, assessment, remediation, and closure.
-See the initial [Control Catalogue](controls/control-catalogue.md) for 12 reusable control specifications, all currently marked Proposed.
+See the initial [Control Catalogue](controls/control-catalogue.md) for 12 reusable control specifications, all currently with Definition status **Proposed**.
+See the proposed [Evidence & Assurance Engine MVP v0.1 Technical Design](docs/evidence-assurance-engine-mvp-v0.1-design.md) for the implementation proposal; no engine functionality is currently implemented.
 
 ## Development roadmap
 
