@@ -124,6 +124,7 @@ Supporting artefacts may include:
 - domain-specific guidance and templates.
 
 The exact data models and formats will be selected and documented as the project develops.
+See [the architecture document](docs/architecture.md) for the proposed modules, evidence model, traceability, and implementation roadmap.
 
 ## Development roadmap
 
