@@ -4,17 +4,21 @@
 
 This is the initial **proposed** control catalogue for MYTHOS GLASSWING. It translates the project’s conceptual architecture and [Governance & Control Model](../docs/governance-control-model.md) into reusable control statements that an adopting organisation can scope, implement, evidence, and assess.
 
-All controls in this initial catalogue have the status **Proposed**. The catalogue itself does not implement controls, assess an organisation, establish certification, or demonstrate compliance with any law, regulation, standard, or contractual obligation. Applicability and authoritative requirement mappings must be determined for the relevant organisation, system, product, service, and jurisdiction.
+All control definitions in this initial catalogue have **Definition status: Proposed**. This status belongs to the versioned definition; it does not describe an organisation’s implementation or assessment results. The catalogue itself does not implement controls, assess an organisation, establish certification, or demonstrate compliance with any law, regulation, standard, or contractual obligation. Applicability and authoritative requirement mappings must be determined for the relevant organisation, system, product, service, and jurisdiction.
+
+The proposed audit hash chain can detect modification, deletion, or reordering when subsequent linked events remain, but cannot detect truncation of the final events without an independent trusted checkpoint. Independent signed checkpoints are a future enhancement and out of scope for MVP v0.1.
 
 Controls should be tailored to the defined scope and risk. The reference field points to relevant MYTHOS GLASSWING concepts and, where relevant, leaves external requirements for organisation-specific mapping. A reference is not a compliance conclusion.
 
-### Status definitions
+### Separate status concepts
 
-- **Proposed:** Defined in this catalogue; implementation and operating evidence have not been established by the project.
-- **Implemented:** An adopting organisation has put the control into operation for a stated scope and period and has recorded supporting evidence.
-- **Tested:** A defined assessment has tested the implemented control for a stated scope and period, with results and reviewer recorded.
+- **Definition status** belongs to a versioned control definition: **Proposed** (not yet approved for the catalogue baseline), **Approved** (accepted into a published catalogue baseline), or **Deprecated** (not recommended for new assessments but retained for historical records).
+- **Implementation status** belongs to an organisation-specific control instance: **Not assessed**, **Not implemented**, **Partially implemented**, or **Implemented**. **Implemented** records a stated deployment condition; it is not evidence of effectiveness or a passing test.
+- **Test outcome** belongs to an individual test run: **Not tested**, **Pass**, **Fail**, or **Not applicable**. **Pass** means the documented test criteria were met for the test’s scope and period; it is not proof of regulatory compliance or continuing effectiveness. **Not applicable** requires a documented rationale and review and is not a pass.
 
-Status progression is not automatic. An organisation should record scope, evidence, assessment, exceptions, and approval when changing status. In this initial catalogue, every control is **Proposed**.
+The catalogue’s **Pass/fail criteria** field defines assessment criteria only; it is not an outcome. Test outcomes and implementation status do not change the versioned definition.
+
+These concepts must not be inferred from one another. Assessment and test history is recorded separately and preserved. In this initial catalogue, every control definition has **Definition status: Proposed**.
 
 ## Control catalogue
 
@@ -32,7 +36,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled in-scope systems have current, owned records covering purpose, intended use, material dependencies, affected stakeholders, lifecycle state, and review triggers. **Fail** when a sampled system is missing, unowned, materially incomplete, or lacks an approval/review record.
 - **Risk if not implemented:** AI use may exceed its approved purpose; impacts, dependencies, limitations, and accountability may be missed.
 - **Remediation guidance:** Establish scope and ownership, complete or correct the register, record limitations, obtain required approval, and schedule periodic and change-triggered reviews.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-CY-001 — Cyber risk and resilience treatment
 
@@ -48,7 +52,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled material risks have an owner, documented treatment or authorised acceptance, due dates for actions, and a review trigger. **Fail** when material risks are unassigned, lack a disposition, or are recorded as accepted without authorised evidence.
 - **Risk if not implemented:** Significant exposure may remain unknown, untreated, or accepted without authority; recovery needs may be overlooked.
 - **Remediation guidance:** Confirm scope and dependencies, assess material scenarios, assign owners and proportionate actions, escalate acceptance decisions, and track treatment through verification.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-CBOM-001 — Cryptographic inventory and CBOM
 
@@ -64,7 +68,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when the declared scope, discovery approach, owner, known cryptographic dependencies, sources, and limitations are recorded and sampled discrepancies are tracked. **Fail** when the inventory has no defined scope or owner, or sampled known dependencies are omitted without a documented limitation.
 - **Risk if not implemented:** Cryptographic dependencies may remain undiscovered, delaying response to vulnerabilities, policy changes, or post-quantum migration.
 - **Remediation guidance:** Define inventory scope, identify owners and discovery sources, reconcile a risk-prioritised sample, record uncertainty, and schedule refreshes after relevant changes.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-PQC-001 — Post-quantum readiness assessment
 
@@ -80,7 +84,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when the defined assessment scope and method are recorded, sampled systems have a reasoned priority/disposition, and unknowns have owners or review actions. **Fail** when prioritisation is unsupported, material dependencies are ignored, or decisions lack accountable ownership.
 - **Risk if not implemented:** Long-lived data or systems may retain cryptographic exposure without sufficient time to assess and plan a transition.
 - **Remediation guidance:** Improve inventory coverage, document lifetime and dependency assumptions, prioritise further analysis, evaluate feasible options, and assign reviewable actions.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-CA-001 — Cryptographic change readiness
 
@@ -96,7 +100,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when the sampled change has an approved scope, documented dependencies, test criteria/results, accountable approval, and updated or confirmed inventory. **Fail** when a material change is unapproved, untested against stated criteria, or leaves affected dependencies and recovery considerations undocumented.
 - **Risk if not implemented:** Cryptographic changes may cause outages, trust failures, interoperability problems, or unmanaged residual exposure.
 - **Remediation guidance:** Introduce a proportionate change record and review gate, identify affected dependencies, define acceptance and recovery criteria, test before rollout where feasible, and update records.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-PKI-001 — PKI lifecycle and trust dependency inventory
 
@@ -112,7 +116,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled material dependencies have an owner, lifecycle responsibilities, dependent-service link, and current review evidence. **Fail** when a material trust dependency is unowned, lifecycle responsibilities are unclear, or required review evidence is absent.
 - **Risk if not implemented:** Expired, mismanaged, or misunderstood trust relationships may disrupt services or undermine identity and communications assurance.
 - **Remediation guidance:** Establish scope and ownership, reconcile material trust dependencies, document lifecycle and incident procedures, and track inventory gaps to closure.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-SUP-001 — Supplier and component security oversight
 
@@ -128,7 +132,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled material suppliers have scope, owner, criticality rationale, security expectations, and review evidence or an approved exception. **Fail** when a material supplier is omitted, unowned, or lacks a disposition for known assurance gaps.
 - **Risk if not implemented:** Third-party weaknesses or service changes may introduce unmanaged security, continuity, data, or cryptographic risks.
 - **Remediation guidance:** Define materiality criteria, identify dependencies with system owners, assign accountable owners, assess gaps proportionately, and track contractual or risk-treatment actions.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-EVID-001 — Evidence provenance and integrity
 
@@ -137,14 +141,14 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Control name:** Evidence provenance and integrity
 - **Objective:** Ensure assurance evidence can be identified, contextualised, accessed appropriately, and assessed for integrity and limitations.
 - **Requirement or reference:** Proposed architecture, Evidence & Assurance Engine; Governance & Control Model, Evidence collection, provenance, and integrity.
-- **Implementation guidance:** Assign each evidence item an identifier and capture its source, collector, collection date, scope, period, transformations/redactions, storage reference, handling classification, limitations, and review/retention date. Use checksums, signed records, or other integrity metadata where proportionate and available; do not treat integrity metadata alone as proof of authenticity or relevance.
-- **Expected evidence:** Evidence index; sampled evidence metadata; access/handling rules; integrity verification records where used; retention and review records.
+- **Implementation guidance:** Assign each evidence item an identifier and capture a safe source reference (not a local path or credential-bearing URL), collector, collection date, scope, period, transformations/redactions, storage reference, data classification, purpose, limitations, and retention deadline. Do not ingest secrets, private keys, credentials, authentication tokens, or unnecessary personal data. Minimise sensitive metadata, restrict storage access, document legal holds, and delete files by their retention deadline while preserving appropriate traceability records. Use checksums, signed records, or other integrity metadata where proportionate and available; do not treat integrity metadata alone as proof of authenticity or relevance.
+- **Expected evidence:** Evidence index; sampled evidence metadata; classification and access/handling rules; prohibited-content screening records; integrity verification records where used; retention, legal-hold, and disposition records.
 - **Evidence owner:** Evidence custodian or control owner supplying the evidence.
-- **Verification method:** Select evidence items and confirm required provenance fields are present, access is appropriate, references resolve, and any claimed integrity check can be repeated or reviewed.
-- **Pass/fail criteria:** **Pass** when sampled evidence has sufficient source, time, scope, custody/reference, and limitation information for a reviewer to assess it, with integrity checks validated where claimed. **Fail** when evidence cannot be tied to a source or scope, material transformations are undisclosed, or claimed integrity metadata does not verify.
+- **Verification method:** Select evidence items and confirm required provenance and privacy fields are present, access is appropriate, retention/disposition is controlled, references resolve, and any claimed integrity check can be repeated or reviewed.
+- **Pass/fail criteria:** **Pass** when sampled evidence has sufficient safe source, time, scope, custody/reference, classification, and limitation information for a reviewer to assess it; prohibited content is excluded; access and retention are controlled; and integrity checks verify where claimed. **Fail** when evidence cannot be tied to a source or scope, prohibited content is ingested, sensitive data is unnecessarily retained or exposed, material transformations are undisclosed, or claimed integrity metadata does not verify.
 - **Risk if not implemented:** Assurance conclusions may rely on stale, altered, out-of-scope, or unverifiable evidence.
 - **Remediation guidance:** Establish evidence metadata and handling requirements, record missing provenance, re-collect or corroborate material evidence, and restrict or withdraw unsupported conclusions.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-AC-001 — Access authorization and review
 
@@ -160,7 +164,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled access is approved, consistent with documented role need, reviewed within the defined period, and changed/removed when no longer justified. **Fail** when sampled access lacks approval, exceeds documented need without an exception, or lacks required review/removal evidence.
 - **Risk if not implemented:** Unauthorised or excessive access may expose data, systems, keys, certificates, or governance evidence to misuse or error.
 - **Remediation guidance:** Reconcile current access, remove or justify exceptions, assign review owners and dates, and improve joiner/mover/leaver and privileged-access evidence.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-VULN-001 — Vulnerability intake, prioritisation, and remediation
 
@@ -176,7 +180,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled items are in scope, triaged against defined criteria, assigned, tracked to verified remediation or authorised exception, and reporting decisions are recorded where applicable. **Fail** when material items are untracked, lack disposition or owner, miss defined response targets without escalation, or are closed without verification/approval.
 - **Risk if not implemented:** Known weaknesses may remain exposed, response may be delayed, and applicable reporting or customer commitments may be missed.
 - **Remediation guidance:** Establish intake and escalation paths, reconcile known backlogs, prioritise by context and impact, assign accountable owners, and verify remediation or obtain authorised risk decisions.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-HUM-001 — Human oversight and accountable decisions
 
@@ -192,7 +196,7 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled decisions have an accountable authorised human, documented rationale and scope, and evidence of required review or escalation. **Fail** when approval is inferred from silence or automation, authority is unclear, or required review cannot be evidenced.
 - **Risk if not implemented:** Material decisions may be made without accountable judgment, meaningful challenge, or appropriate recourse.
 - **Remediation guidance:** Define decision and escalation rules, assign accountable roles, document system/automation boundaries, and review affected decisions where evidence is incomplete.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ### MG-RISK-001 — Risk register, treatment, and acceptance
 
@@ -208,10 +212,10 @@ Status progression is not automatic. An organisation should record scope, eviden
 - **Pass/fail criteria:** **Pass** when sampled material risks have an owner, evidence-informed assessment, disposition, tracked actions or authorised time-bounded acceptance, and review trigger. **Fail** when risks are unowned, lack a recorded disposition, or are accepted without delegated authority and review conditions.
 - **Risk if not implemented:** Risk treatment may be inconsistent, residual exposure obscured, or decisions made without clear authority or traceability.
 - **Remediation guidance:** Establish a scoped risk register, reconcile material open risks and findings, assign owners, document treatment options, and obtain authorised decisions with expiry or review dates.
-- **Status:** Proposed
+- **Definition status:** Proposed
 
 ## Catalogue maintenance
 
 Control owners and assessors should use the [Governance & Control Model](../docs/governance-control-model.md) lifecycle for evidence, testing, findings, risk acceptance, and closure. Control changes should preserve identifier stability: revise a control in place for clarifications, and create a new identifier when its objective or scope materially changes. Record the version, rationale, reviewer, and effective date of catalogue changes.
 
-This initial set is a starting point, not a complete control framework. Tailoring, mappings, evidence records, and any future implementation require defined ownership and review. A control marked **Implemented** or **Tested** describes an adopting organisation’s scoped evidence and assessment; it must not be presented as a MYTHOS GLASSWING certification or compliance attestation.
+This initial set is a starting point, not a complete control framework. Tailoring, mappings, evidence records, and any future implementation require defined ownership and review. Definition status describes the catalogue entry only; organisation-specific implementation status and individual test outcomes must be recorded separately. An implementation status of **Implemented** is not evidence of effectiveness; a test outcome of **Pass** is limited to its documented scope and criteria and is not proof of regulatory compliance, certification, or continuing effectiveness.
