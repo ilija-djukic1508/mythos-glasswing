@@ -160,6 +160,8 @@ Store evidence in owner-restricted locations with permissions appropriate to the
 
 Integrity metadata can help detect later alteration, but does not by itself prove who created evidence, whether the source was trustworthy, or whether the evidence is relevant. Provenance, chain of custody where needed, access controls, and independent corroboration may also be necessary. The proposed local storage and integrity-handling design for MVP v0.1 is described in the [technical design](evidence-assurance-engine-mvp-v0.1-design.md); no storage or hashing software is implemented.
 
+The proposed audit hash chain can detect modification, deletion, or reordering when subsequent linked events remain, but cannot detect truncation of the final events without an independent trusted checkpoint. Independent signed checkpoints are a future enhancement and out of scope for MVP v0.1.
+
 ## Testing and assessment results
 
 Assessment criteria should be defined before testing where practical. The record should include:

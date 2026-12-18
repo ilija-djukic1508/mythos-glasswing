@@ -303,7 +303,7 @@ SHA-256: acfa9d0f2c40297f8692fa8121e64ba30d796cfd32645dfaa30734fc32560bee
 
 `audit verify` recomputes sequence and hashes and reports the first break. The application does not update or delete existing events; SQLite triggers reject ordinary SQL updates/deletes.
 
-This provides **tamper evidence within the database**, not tamper-proof storage, non-repudiation, or independent proof of event time. An administrator capable of rewriting the database can rewrite the events and chain. V0.1 does not create or manage signing keys.
+This provides **tamper evidence within the database**, not tamper-proof storage, non-repudiation, or independent proof of event time. The proposed audit hash chain can detect modification, deletion, or reordering when subsequent linked events remain, but cannot detect truncation of the final events without an independent trusted checkpoint. Independent signed checkpoints are a future enhancement and out of scope for MVP v0.1. This also means a change to the final event with no later link is not detectable. An administrator capable of rewriting the database can rewrite the events and chain. V0.1 does not create or manage signing keys.
 
 **Future option, out of scope for v0.1:** periodically export a signed checkpoint of the latest event sequence and hash using a key held outside the database host, and publish/store it in an independently controlled location. This would require a separately reviewed key-custody, rotation, verification, and recovery design.
 
@@ -463,7 +463,8 @@ All mutating commands require `--actor`. Paths for the database, evidence direct
    - Tests cover each closure blocker and both allowed closure paths.
 
 10. **Audit and recovery**
-   - Each successful mutation appends an audit event in the same transaction; audit verification detects modified, removed, reordered, or truncated events in the stored chain.
+   - Each successful mutation appends an audit event in the same transaction. Tests confirm hash-chain verification detects modification, deletion, or reordering when subsequent linked events remain.
+   - Tests and documentation confirm that truncation of the final events (and changes to a final event with no later link) cannot be detected without an independent trusted checkpoint. Independent signed checkpoints remain a future enhancement, out of scope for v0.1.
    - Backup includes a consistent database snapshot, all managed evidence and recorded quarantine objects, and a digest/retention manifest; backup verification checks SQLite integrity, foreign keys, audit chain, evidence hashes, and owner-only permissions.
    - Restore refuses a non-empty destination and does not report success until all validations pass.
    - A documented restore exercise successfully restores a sample assessment and verifies its evidence and audit chain.

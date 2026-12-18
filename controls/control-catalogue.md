@@ -6,6 +6,8 @@ This is the initial **proposed** control catalogue for MYTHOS GLASSWING. It tran
 
 All control definitions in this initial catalogue have **Definition status: Proposed**. This status belongs to the versioned definition; it does not describe an organisation’s implementation or assessment results. The catalogue itself does not implement controls, assess an organisation, establish certification, or demonstrate compliance with any law, regulation, standard, or contractual obligation. Applicability and authoritative requirement mappings must be determined for the relevant organisation, system, product, service, and jurisdiction.
 
+The proposed audit hash chain can detect modification, deletion, or reordering when subsequent linked events remain, but cannot detect truncation of the final events without an independent trusted checkpoint. Independent signed checkpoints are a future enhancement and out of scope for MVP v0.1.
+
 Controls should be tailored to the defined scope and risk. The reference field points to relevant MYTHOS GLASSWING concepts and, where relevant, leaves external requirements for organisation-specific mapping. A reference is not a compliance conclusion.
 
 ### Separate status concepts
