@@ -126,6 +126,7 @@ Supporting artefacts may include:
 The exact data models and formats will be selected and documented as the project develops.
 See [the architecture document](docs/architecture.md) for the proposed modules, evidence model, traceability, and implementation roadmap.
 See the proposed [Governance & Control Model](docs/governance-control-model.md) for the operational lifecycle connecting requirements, controls, evidence, assessment, remediation, and closure.
+See the initial [Control Catalogue](controls/control-catalogue.md) for 12 reusable control specifications, all currently marked Proposed.
 
 ## Development roadmap
 

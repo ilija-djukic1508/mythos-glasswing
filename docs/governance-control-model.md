@@ -8,6 +8,8 @@ The repository is documentation-only. The lifecycle, roles, registers, and capab
 
 The model is designed to align conceptually with the cross-domain architecture described in [architecture.md](architecture.md) and the project methodology in the [README](../README.md). It can be applied manually with proportionate records; no specific tool or data format is required.
 
+An initial set of reusable control specifications is provided in the [Control Catalogue](../controls/control-catalogue.md). All catalogue entries are proposed and require organisation-specific implementation, evidence, and assessment.
+
 ## Governance principles
 
 - **Traceable obligations:** Each requirement has a source, scope, applicability rationale, owner, and review point.
